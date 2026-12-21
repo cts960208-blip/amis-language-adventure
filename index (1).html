@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#75c9b8">
+<title>語言探險島｜阿美族語小學堂</title>
+<style>
+:root{--ink:#24413d;--green:#287c69;--mint:#dff5e9;--yellow:#ffe58a;--coral:#ff9b7a;--cream:#fffaf0;--blue:#dff2ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#bdeee4 0%,#e9f8e9 42%,#fff6dc 100%);min-height:100vh}
+header{padding:26px 16px 18px;text-align:center;background:linear-gradient(180deg,#73cbbb,#b5ead4);border-bottom:5px solid #fff}
+.logo{font-size:clamp(2rem,7vw,3.2rem);font-weight:1000;letter-spacing:.04em;text-shadow:2px 3px 0 #fff;color:#195f56}
+.subtitle{font-weight:700;margin:8px auto 0}
+.island{font-size:clamp(2rem,8vw,4.5rem);margin:5px}
+.wrap{width:min(960px,92%);margin:22px auto 48px}
+.status{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#ffffffd9;border:2px solid #fff;border-radius:18px;padding:12px 16px;box-shadow:0 5px 0 #acd9c9}
+.stars{font-size:1.2rem;font-weight:900;color:#936400}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+nav button,.btn{border:0;border-radius:14px;padding:12px 17px;font:inherit;font-weight:900;cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 4px 0 #c7ded4;transition:.15s}
+nav button[aria-selected=true],.btn.primary{background:var(--green);color:#fff;box-shadow:0 4px 0 #185849}
+button:focus-visible{outline:4px solid #f3b93d;outline-offset:3px}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #c7ded4}
+.panel{background:#ffffffed;border:3px solid #fff;border-radius:24px;padding:clamp(18px,4vw,30px);box-shadow:0 9px 0 #c5e3d4}
+h1,h2,h3{margin-top:0}
+h2{font-size:1.55rem}
+.lead{font-size:1.05rem;line-height:1.8}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:18px 0}
+.word{background:var(--cream);border:2px solid #f3e8c8;border-radius:18px;padding:18px;text-align:center}
+.word .emoji{font-size:2.4rem}
+.amis{font-size:1.65rem;font-weight:1000;color:#236d5d;margin:8px 0}
+.meaning{font-weight:800}
+.hint{background:#eff9ff;border-left:5px solid #6db6db;border-radius:12px;padding:12px 14px;line-height:1.7}
+.question{font-size:1.35rem;font-weight:900;margin:18px 0}
+.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.answers button{border:2px solid #d4e8df;background:#f7fffb;border-radius:15px;padding:14px 10px;font:inherit;font-size:1.05rem;font-weight:900;cursor:pointer;color:var(--ink)}
+.answers button:hover{background:#e1f5e9}
+.feedback{min-height:54px;margin:16px 0;font-weight:900;font-size:1.1rem;line-height:1.6}
+.progress{height:12px;background:#e7eee9;border-radius:20px;overflow:hidden;margin:15px 0}
+.progress span{display:block;height:100%;background:#f5c94e;width:0%;transition:width .25s}
+.practice-box{text-align:center;background:#fff8df;border-radius:20px;padding:22px}
+.practice-word{font-size:clamp(2rem,9vw,3.4rem);font-weight:1000;color:#236d5d}
+textarea{width:100%;min-height:86px;border:2px solid #cfe4da;border-radius:14px;padding:12px;font:inherit;resize:vertical}
+footer{text-align:center;color:#52736b;font-size:.9rem;padding:22px 10px}
+.hidden{display:none!important}
+.small{font-size:.9rem;color:#5b756d}
+@media(max-width:520px){nav button{flex:1 1 42%}.status{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header>
+  <div class="island" aria-hidden="true">🌴 🐚 🦜</div>
+  <div class="logo">語言探險島</div>
+  <p class="subtitle">跟著小海龜，一起認識阿美族語！</p>
+</header>
+<main class="wrap">
+  <section class="status" aria-label="遊戲進度">
+    <div>🧭 探險任務：認識生活常用語</div>
+    <div class="stars" aria-live="polite">⭐ <span id="starCount">0</span> 顆星</div>
+  </section>
+
+  <nav aria-label="遊戲分頁">
+    <button type="button" data-tab="learn" aria-selected="true">📚 認識單字</button>
+    <button type="button" data-tab="quiz" aria-selected="false">🎯 玩遊戲</button>
+    <button type="button" data-tab="practice" aria-selected="false">🗣️ 跟讀練習</button>
+  </nav>
+
+  <section id="learn" class="panel">
+    <h2>🏝️ 第一站：打開單字寶箱</h2>
+    <p class="lead">先看看這些阿美族語詞語和中文意思，記住之後就可以去闖關囉！</p>
+    <div class="cards">
+      <article class="word"><div class="emoji">👩</div><div class="amis">ina</div><div class="meaning">媽媽</div></article>
+      <article class="word"><div class="emoji">👨</div><div class="amis">ama</div><div class="meaning">爸爸</div></article>
+      <article class="word"><div class="emoji">🧒</div><div class="amis">wawa</div><div class="meaning">孩子</div></article>
+      <article class="word"><div class="emoji">👋</div><div class="amis">Nga'ay ho</div><div class="meaning">你好</div></article>
+    </div>
+    <div class="hint">💡 小提醒：阿美族語有不同地區腔調，這裡先用入門示範詞語認識文字。正式教學時，請由阿美族語老師確認當地用法、拼寫與發音。</div>
+    <p style="text-align:center;margin:22px 0 0"><button class="btn primary" type="button" data-go="quiz">我準備好闖關了！ ➜</button></p>
+  </section>
+
+  <section id="quiz" class="panel hidden">
+    <h2>🎯 第二站：海龜知識挑戰</h2>
+    <p class="lead">選出正確的中文意思。答對一題，就能獲得一顆星星！</p>
+    <div class="progress" aria-label="答題進度"><span id="progressBar"></span></div>
+    <div class="small" id="questionCount">第 1 / 4 題</div>
+    <div class="question" id="questionText">ina 的意思是？</div>
+    <div class="answers" id="answerButtons"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <button class="btn primary hidden" id="nextButton" type="button">下一題 ➜</button>
+    <div id="quizEnd" class="hidden">
+      <h3>🎉 探險完成！</h3>
+      <p class="lead" id="resultText"></p>
+      <button class="btn primary" id="restartButton" type="button">再玩一次</button>
+    </div>
+  </section>
+
+  <section id="practice" class="panel hidden">
+    <h2>🗣️ 第三站：勇敢開口練習</h2>
+    <p class="lead">看著文字，試著大聲念一念。這個版本不播放音檔，也不會錄下你的聲音。</p>
+    <div class="practice-box">
+      <div class="small">跟著文字練習</div>
+      <div class="practice-word" id="practiceWord">ina</div>
+      <div class="meaning" id="practiceMeaning">媽媽</div>
+      <p><button class="btn" id="prevWord" type="button">← 上一個</button> <button class="btn primary" id="nextWord" type="button">下一個 →</button></p>
+      <p><button class="btn" id="donePractice" type="button">⭐ 我練習好了！</button></p>
+      <div class="small" id="practiceMessage" aria-live="polite">慢慢念、勇敢說，做得很好！</div>
+    </div>
+    <div class="hint" style="margin-top:18px">👩‍🏫 教師小建議：可由老師先示範正確發音，再帶領學生一起跟讀。本頁不會將文字轉成語音，以免產生不準確的族語發音。</div>
+  </section>
+</main>
+<footer>🌺 一起學習、彼此尊重，讓語言在生活中延續。<br>本頁詞語為入門示範，正式使用前請由族語教師核對。</footer>
+
+<script>
+(() => {
+  const words = [
+    {word:"ina", meaning:"媽媽", emoji:"👩"},
+    {word:"ama", meaning:"爸爸", emoji:"👨"},
+    {word:"wawa", meaning:"孩子", emoji:"🧒"},
+    {word:"Nga'ay ho", meaning:"你好", emoji:"👋"}
+  ];
+  let stars = 0, questions = [], current = 0, answered = false, practiceIndex = 0;
+  const $ = id => document.getElementById(id);
+  function setStars(n){ stars += n; $("starCount").textContent = stars; }
+  function showTab(tab){
+    ["learn","quiz","practice"].forEach(id => $(id).classList.toggle("hidden", id !== tab));
+    document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
+    if(tab === "quiz" && questions.length === 0) startQuiz();
+    if(tab === "practice") renderPractice();
+  }
+  document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
+  document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => showTab(b.dataset.go)));
+  function startQuiz(){
+    questions = [...words].sort(() => Math.random() - .5);
+    current = 0; renderQuestion();
+  }
+  function renderQuestion(){
+    answered = false;
+    $("quizEnd").classList.add("hidden");
+    $("nextButton").classList.add("hidden");
+    $("feedback").textContent = "";
+    $("questionCount").textContent = `第 ${current+1} / ${questions.length} 題`;
+    $("progressBar").style.width = `${current/questions.length*100}%`;
+    const item = questions[current];
+    $("questionText").textContent = `${item.word} 的意思是？`;
+    const distractors = words.filter(w => w.meaning !== item.meaning).map(w => w.meaning);
+    const options = [item.meaning, ...distractors].sort(() => Math.random() - .5);
+    const holder = $("answerButtons"); holder.innerHTML = "";
+    options.forEach(option => {
+      const btn = document.createElement("button");
+      btn.type = "button"; btn.textContent = option;
+      btn.addEventListener("click", () => chooseAnswer(option, item, holder));
+      holder.appendChild(btn);
+    });
+  }
+  function chooseAnswer(option, item, holder){
+    if(answered) return; answered = true;
+    [...holder.children].forEach(b => b.disabled = true);
+    if(option === item.meaning){
+      setStars(1); $("feedback").textContent = "🌟 答對了！你得到一顆星星！";
+    } else {
+      $("feedback").textContent = `再記一次：${item.word} 是「${item.meaning}」。下次會更棒！`;
+    }
+    $("progressBar").style.width = `${(current+1)/questions.length*100}%`;
+    $("nextButton").classList.remove("hidden");
+    $("nextButton").textContent = current === questions.length-1 ? "看我的成績 ➜" : "下一題 ➜";
+  }
+  $("nextButton").addEventListener("click", () => {
+    current++;
+    if(current < questions.length) renderQuestion();
+    else {
+      $("answerButtons").innerHTML = "";
+      $("questionText").textContent = "你完成今天的挑戰了！";
+      $("feedback").textContent = "";
+      $("nextButton").classList.add("hidden");
+      $("quizEnd").classList.remove("hidden");
+      $("resultText").textContent = `這次完成了 ${questions.length} 題，目前累積 ${stars} 顆星星。繼續努力，成為語言小探險家！`;
+    }
+  });
+  $("restartButton").addEventListener("click", startQuiz);
+  function renderPractice(){
+    const item = words[practiceIndex];
+    $("practiceWord").textContent = item.word;
+    $("practiceMeaning").textContent = `${item.emoji} ${item.meaning}`;
+  }
+  $("prevWord").addEventListener("click", () => {practiceIndex=(practiceIndex+words.length-1)%words.length;renderPractice();});
+  $("nextWord").addEventListener("click", () => {practiceIndex=(practiceIndex+1)%words.length;renderPractice();});
+  $("donePractice").addEventListener("click", () => {
+    $("practiceMessage").textContent = "🌟 練習完成！你是一位認真的語言探險家！";
+    setStars(1);
+  });
+})();
+</script>
+</body>
+</html>
